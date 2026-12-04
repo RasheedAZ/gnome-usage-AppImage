@@ -1,29 +1,43 @@
 #!/bin/sh
-
 set -eu
 
-ARCH=$(uname -m)
-
-echo "Installing package dependencies..."
-echo "---------------------------------------------------------------"
-# pacman -Syu --noconfirm PACKAGESHERE
-
-echo "Installing debloated packages..."
-echo "---------------------------------------------------------------"
+echo "Removing unnecessary packages..."
 get-debloated-pkgs --add-common --prefer-nano
 
-# Comment this out if you need an AUR package
-#make-aur-package PACKAGENAME
+echo "Installing build tools and GNOME Usage dependencies..."
+pacman -Syu --noconfirm --needed \
+  base-devel \
+  git \
+  meson \
+  ninja \
+  pkgconf \
+  vala \
+  gettext \
+  libgee \
+  gtk4 \
+  json-glib \
+  libgtop \
+  libnm \
+  libadwaita \
+  tinysparql
 
-# If the application needs to be manually built that has to be done down here
+echo "Downloading GNOME Usage source..."
+git clone https://gitlab.gnome.org/GNOME/gnome-usage.git source
 
-# if you also have to make nightly releases check for DEVEL_RELEASE = 1
-#
-# if [ "${DEVEL_RELEASE-}" = 1 ]; then
-# 	nightly build steps
-# else
-# 	regular build steps
-# fi
+echo "Recording the source version..."
+VERSION="$(git -C source describe --tags --always 2>/dev/null || git -C source rev-parse --short HEAD)"
+printf '%s\n' "$VERSION" > "$HOME/version"
+echo "Source version: $VERSION"
 
-# Note that when building manually, you want to output the version of the
-# application to a ~/version file and remove VERSION from make-appimage.sh
+echo "Configuring the build..."
+meson setup source/build source \
+  --prefix=/usr \
+  --buildtype=release
+
+echo "Compiling GNOME Usage..."
+meson compile -C source/build
+
+echo "Installing GNOME Usage into the build environment..."
+meson install -C source/build
+
+echo "Build and installation finished."
