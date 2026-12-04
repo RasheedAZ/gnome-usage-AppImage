@@ -1,24 +1,30 @@
 #!/bin/sh
-
 set -eu
 
 ARCH=$(uname -m)
-VERSION=$(pacman -Q PACKAGENAME | awk '{print $2; exit}') # example command to get version of application here
-export ARCH VERSION
+export ARCH
+
+# The template reads the manually generated version from ~/version.
+# Do not add a VERSION=... line here.
 export OUTPATH=./dist
+
+# Tell the template how to identify the app and its desktop integration.
 export ADD_HOOKS="self-updater.hook"
 export UPINFO="gh-releases-zsync|${GITHUB_REPOSITORY%/*}|${GITHUB_REPOSITORY#*/}|latest|*$ARCH.AppImage.zsync"
-export ICON=PATH_OR_URL_TO_ICON
-export DESKTOP=PATH_OR_URL_TO_DESKTOP_ENTRY
+export ICON=/usr/share/icons/hicolor/scalable/apps/org.gnome.Usage.svg
+export DESKTOP=/usr/share/applications/org.gnome.Usage.desktop
 
-# Deploy dependencies
-quick-sharun /PATH/TO/BINARY_AND_LIBRARIES_HERE
+echo "Collecting GNOME Usage and its shared-library dependencies..."
+quick-sharun /usr/bin/gnome-usage
 
-# Additional changes can be done in between here
+echo "Adding GNOME Usage's GSettings schema to the AppImage..."
+SCHEMA_DIR=./AppDir/usr/share/glib-2.0/schemas
+mkdir -p "$SCHEMA_DIR"
+cp /usr/share/glib-2.0/schemas/org.gnome.Usage.gschema.xml "$SCHEMA_DIR/"
+glib-compile-schemas "$SCHEMA_DIR"
 
-# Turn AppDir into AppImage
+echo "Creating the AppImage..."
 quick-sharun --make-appimage
 
-# Test the app for 12 seconds, if the test fails due to the app
-# having issues running in the CI use --simple-test instead
+echo "Running the template's AppImage test..."
 quick-sharun --test ./dist/*.AppImage
