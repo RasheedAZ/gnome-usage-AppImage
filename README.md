@@ -7,7 +7,7 @@
 [![Latest Stable Release](https://img.shields.io/github/v/release/RasheedAZ/gnome-usage-AppImage)](https://github.com/RasheedAZ/gnome-usage-AppImage/releases/latest)
 
 <p align="center">
-  <img src="https://github.com/pkgforge-dev.png" width="128" />
+  <img src="https://gitlab.gnome.org/GNOME/gnome-usage/-/raw/main/data/icons/hicolor/scalable/apps/org.gnome.Usage.svg" width="128" />
 </p>
 
 
