@@ -3,7 +3,7 @@
 # GNOME Usage AppImage 🐧
 
 [![GitHub Downloads](https://img.shields.io/github/downloads/RasheedAZ/gnome-usage-AppImage/total?logo=github&label=GitHub%20Downloads)](https://github.com/RasheedAZ/gnome-usage-AppImage/releases/latest)
-[![CI Build Status](https://github.com/RasheedAZ/TEMPLATE-AppImage/actions/workflows/appimage.yml/badge.svg)](https://github.com/RasheedAZ/gnome-usage-AppImage/releases/latest)
+[![CI Build Status](https://github.com/RasheedAZ/gnome-usage-AppImage/actions/workflows/appimage.yml/badge.svg)](https://github.com/RasheedAZ/gnome-usage-AppImage/releases/latest)
 [![Latest Stable Release](https://img.shields.io/github/v/release/RasheedAZ/gnome-usage-AppImage)](https://github.com/RasheedAZ/gnome-usage-AppImage/releases/latest)
 
 <p align="center">
